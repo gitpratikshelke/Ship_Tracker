@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getShipments, deleteShipment, updateShipment } from '../services/api';
+import { toast } from 'react-hot-toast';
 import ShipmentTable from '../components/ShipmentTable';
 import ShipmentModal from '../components/ShipmentModal';
 import { Link } from 'react-router-dom';
@@ -29,8 +30,10 @@ const DashboardPage = () => {
       setShipments(data.shipments);
       setTotalPages(data.pages);
       setTotal(data.total);
-    } catch (err) {
-      setError('Failed to load shipments.');
+    } catch {
+      const message = 'Failed to load shipments.';
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -44,9 +47,12 @@ const DashboardPage = () => {
     if (!window.confirm('Are you sure you want to delete this shipment?')) return;
     try {
       await deleteShipment(id);
+      toast.success('Shipment deleted successfully!');
       fetchShipments();
-    } catch (err) {
-      setError('Failed to delete shipment.');
+    } catch {
+      const message = 'Failed to delete shipment.';
+      setError(message);
+      toast.error(message);
     }
   };
 
@@ -58,11 +64,14 @@ const DashboardPage = () => {
   const handleUpdate = async (formData) => {
     try {
       await updateShipment(editingShipment._id, formData);
+      toast.success('Shipment updated successfully!');
       setModalOpen(false);
       setEditingShipment(null);
       fetchShipments();
-    } catch (err) {
-      setError('Failed to update shipment.');
+    } catch {
+      const message = 'Failed to update shipment.';
+      setError(message);
+      toast.error(message);
     }
   };
 

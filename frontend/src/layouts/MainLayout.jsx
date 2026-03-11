@@ -1,5 +1,6 @@
 import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { Toaster, toast } from 'react-hot-toast';
 
 const MainLayout = () => {
   const { user, logout } = useAuth();
@@ -7,6 +8,7 @@ const MainLayout = () => {
 
   const handleLogout = () => {
     logout();
+    toast.success('Logged out successfully!');
     navigate('/login');
   };
 
@@ -93,6 +95,7 @@ const MainLayout = () => {
       <main className={isHomePage ? "" : "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"}>
         <Outlet />
       </main>
+      <Toaster position="bottom-right" />
     </div>
 );
 };

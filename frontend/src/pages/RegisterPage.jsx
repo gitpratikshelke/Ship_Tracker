@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 import { registerUser } from '../services/api';
+import { toast } from 'react-hot-toast';
 
 const RegisterPage = () => {
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -20,13 +19,14 @@ const RegisterPage = () => {
     setError('');
     try {
       await registerUser(formData);
+      toast.success('Registration successful! Please login.');
       navigate('/login');
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
+      const message = err.response?.data?.message ||
           err.response?.data?.errors?.[0]?.msg ||
-          'Registration failed. Please try again.'
-      );
+          'Registration failed. Please try again.';
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }

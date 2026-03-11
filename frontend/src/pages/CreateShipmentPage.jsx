@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { createShipment } from '../services/api';
+import { toast } from 'react-hot-toast';
 
 const CreateShipmentPage = () => {
   const [formData, setFormData] = useState({
@@ -23,13 +24,14 @@ const CreateShipmentPage = () => {
     setError('');
     try {
       await createShipment(formData);
-      navigate('/');
+      toast.success('Shipment created successfully!');
+      navigate('/dashboard');
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
+      const message = err.response?.data?.message ||
           err.response?.data?.errors?.[0]?.msg ||
-          'Failed to create shipment.'
-      );
+          'Failed to create shipment.';
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }

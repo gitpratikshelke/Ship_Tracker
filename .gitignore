@@ -127,3 +127,7 @@ dist
 # Vite output
 dist/
 dist-ssr/
+
+# Lint outputs
+lint_output*.txt
+lint_output_final.txt
